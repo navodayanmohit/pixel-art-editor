@@ -1,0 +1,112 @@
+header {
+    text-align: center;
+    padding: 5px 20px;
+    background-color: #222222;
+    color: white;
+}
+
+header h1 {
+    margin-bottom: 5px;
+}
+
+header p{
+    margin-top: 0;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 20px;
+    background-color: white;
+    margin: 20px;
+}
+
+.color-palette,
+.drawing-tools {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.color-palette {
+    flex: 0 0 140px;
+}
+
+.color-palette button {
+    width: 35px;
+    height: 35px;
+    padding: 0;
+    border: 1px solid #555;
+    cursor: pointer;
+}
+.drawing-tools {
+    flex: 0 0 100px;
+    align-items: flex-end;
+}
+.drawing-area {
+    text-align: center;
+    margin: 0;
+    flex: 1;
+    min-width: 0;
+}
+
+#pixelCanvas {
+    display: block;
+    margin: 10px auto;
+    border: 2px solid black;
+    background-color: white;
+    width: 100%;
+    height: auto;
+    max-height: 65vh;
+
+    background-image: 
+        linear-gradient(to right, #b0b0b0 1px, transparent 1px),
+        linear-gradient(to bottom, #b0b0b0 1px, transparent 1px);
+
+    background-size:
+        calc(100% / 36) 100%,
+        100% calc(100% / 24);
+}
+
+.editor-layout {
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    gap: 20px;
+    margin: 10px;
+}
+
+@media (max-width: 600px) {
+
+    .editor-layout {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 16px;
+    }
+
+    .color-palette,
+    .drawing-tools {
+        flex: none;
+        flex-direction: row;
+        align-items: center;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .color-palette h2,
+    .drawing-tools h2 {
+        width: 100%;
+        text-align: center;
+    }
+
+    .drawing-area {
+        width: 100%;
+    }
+
+    #pixelCanvas {
+        width: 100%;
+        height: auto;
+    }
+}

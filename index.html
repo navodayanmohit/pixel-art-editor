@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pixel Art Editor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Pixel Art Editor</h1>
+        <p>Create your own pixel art!</p>
+    </header>
+
+    <main class="editor-layout">
+
+        <section class="color-palette">
+                <h2>Color Palette</h2>
+                
+                <button type="button" data-color="#000000" aria-label="Black" title="Black" style="background-color: #000000"></button>
+                <button type="button" data-color="#FF0000" aria-label="Red" title="Red" style="background-color: #FF0000"></button>
+                <button type="button" data-color="#00FF00" aria-label="Green" title="Green" style="background-color: #00FF00"></button>
+                <button type="button" data-color="#0000FF" aria-label="Blue" title="Blue" style="background-color: #0000FF"></button>
+                <button type="button" data-color="#FFFF00" aria-label="Yellow" title="Yellow" style="background-color: #FFFF00"></button>
+                <button type="button" data-color="#A52A2A" aria-label="Brown" title="Brown" style="background-color: #A52A2A;"></button>         
+        </section>
+
+        <section class="drawing-area">
+                <h2>Drawing Canvas</h2>
+                <canvas id="pixelCanvas" width="900" height="600"></canvas>
+        </section>
+
+        <section class="drawing-tools">
+                <h2>Tools</h2>
+
+                <button type="button" id="brush">Brush</button>
+                <button type="button" id="eraser">Eraser</button>
+                <button type="button" id="clear">Clear</button>
+        </section>
+
+        
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
