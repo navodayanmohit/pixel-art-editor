@@ -1,5 +1,20 @@
 const canvas = document.getElementById("pixelCanvas");
 const ctx = canvas.getContext("2d");
+const undoStack = [];
+
+function saveState() {
+    undoStack.push(
+        ctx.getImageData(0, 0, canvas.width, canvas.height)
+    );
+}
+
+function undo() {
+    if (undoStack.length == 0) {
+        return;
+    }
+    const previousState = undoStack.pop();
+    ctx.putImageData(previousState, 0, 0);
+}
 let selectedColor = "black";
 let selectedTool = "brush";
 
@@ -27,7 +42,12 @@ document.getElementById("eraser").addEventListener("click", function() {
 });
 
 document.getElementById("clear").addEventListener("click", function() {
+    saveState();
     ctx.clearRect(0, 0, canvas.width, canvas.height);
+});
+
+document.getElementById("undo").addEventListener("click", function() {
+    undo();
 });
 
 canvas.addEventListener("click", function(event) {
@@ -39,7 +59,7 @@ canvas.addEventListener("click", function(event) {
 
     const column = Math.floor(mouseX / pixelSize);
     const row = Math.floor(mouseY / pixelSize);
-
+    saveState();
 
     if (selectedTool == "brush") {
         ctx.fillStyle = selectedColor;
